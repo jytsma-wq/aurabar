@@ -1,12 +1,13 @@
 'use client';
 
 import { useLanguage } from '@/lib/language-context';
+import { contactLinks } from '@/lib/site';
 
 export default function WhatsAppButton() {
   const { t } = useLanguage();
 
   const message = encodeURIComponent(t.whatsapp.message);
-  const href = `https://wa.me/995555123456?text=${message}`;
+  const href = `${contactLinks.whatsapp}?text=${message}`;
 
   return (
     <a

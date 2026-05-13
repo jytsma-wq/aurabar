@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Playfair_Display, Inter, Dancing_Script } from 'next/font/google';
 import { LanguageProvider } from '@/lib/language-context';
+import { siteConfig } from '@/lib/site';
+import translations from '@/lib/translations';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -22,36 +24,45 @@ const dancing = Dancing_Script({
   weight: ['400', '700'],
 });
 
+const defaultMeta = translations.en.meta;
+const ogImage = '/og-image.jpg';
+
 export const metadata: Metadata = {
-  title: "Aura Bar | Gentlemen's Bar in Old Center Batumi",
-  description:
-    "Aura Bar — an intimate gentlemen's bar in Batumi's Old Center. Beautiful ladies, cozy table seating, great drinks, music and dancing till late. The place where men come for the ladies.",
-  keywords: [
-    'Aura Bar Batumi',
-    "gentlemen's bar Batumi",
-    'Batumi nightlife',
-    'Batumi old center',
-    'gezelschap Batumi',
-    'ladies bar Batumi',
-    'dancing Batumi',
-    'Batumi bar girls',
-  ],
-  authors: [{ name: 'Aura Bar' }],
+  metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
+  title: defaultMeta.title,
+  description: defaultMeta.description,
+  keywords: defaultMeta.keywords.split(', '),
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  alternates: {
+    canonical: '/',
+  },
   icons: {
     icon: '/favicon.ico',
   },
   openGraph: {
-    title: "Aura Bar | Gentlemen's Bar in Batumi's Old Center",
-    description: "Intimate gentlemen's bar. Beautiful ladies, cozy tables, great drinks. The place where men come for the ladies.",
-    url: 'https://aurabar.batumi',
-    siteName: 'Aura Bar',
+    title: defaultMeta.title,
+    description: defaultMeta.description,
+    url: '/',
+    siteName: siteConfig.name,
     type: 'website',
     locale: 'en_US',
+    images: [
+      {
+        url: ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} in Batumi`,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Aura Bar | Gentlemen's Bar in Batumi",
-    description: "Intimate gentlemen's bar. Beautiful ladies, cozy tables, great drinks.",
+    title: defaultMeta.title,
+    description: defaultMeta.description,
+    images: [ogImage],
   },
 };
 
@@ -63,23 +74,20 @@ export default function RootLayout({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BarOrPub',
-    name: 'Aura Bar',
-    description: "Intimate gentlemen's bar in Batumi's Old Center. Beautiful ladies, cozy table seating, great drinks, music and dancing till late.",
+    name: siteConfig.name,
+    description: defaultMeta.description,
+    image: new URL(ogImage, siteConfig.url).toString(),
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Batumi',
-      addressRegion: 'Adjara',
-      addressCountry: 'GE',
-      streetAddress: 'Old Center',
+      addressLocality: siteConfig.address.locality,
+      addressRegion: siteConfig.address.region,
+      addressCountry: siteConfig.address.country,
+      streetAddress: siteConfig.address.street,
     },
-    telephone: '+995555123456',
+    telephone: siteConfig.phone.e164,
     openingHours: 'Mo-Su 20:00-04:00',
-    url: 'https://aurabar.batumi',
-    sameAs: [
-      'https://instagram.com/aurabar.batumi',
-      'https://facebook.com/aurabar.batumi',
-      'https://tiktok.com/@aurabar.batumi',
-    ],
+    url: siteConfig.url,
+    sameAs: siteConfig.social.map((social) => social.href),
     priceRange: '$$',
     servesCuisine: ['Bar', 'Beer', 'Whisky', 'Vodka', 'Mixed Drinks', 'Georgian Wine'],
   };

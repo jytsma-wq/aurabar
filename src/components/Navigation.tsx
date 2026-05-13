@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/lib/language-context';
+import { contactLinks } from '@/lib/site';
 import { languageNames, languageFlags, type Language } from '@/lib/translations';
 import { Menu, ChevronDown } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
@@ -99,7 +100,7 @@ export default function Navigation() {
               size="sm"
               className="bg-nana-red hover:bg-nana-red/90 text-white font-semibold rounded-xl min-h-[44px]"
             >
-              <a href="tel:+995555123456">
+              <a href={contactLinks.phone}>
                 {t.nav.callNow}
               </a>
             </Button>
@@ -158,7 +159,7 @@ export default function Navigation() {
 
                   <div className="border-t border-white/10 mt-4 pt-4">
                     <a
-                      href="tel:+995555123456"
+                      href={contactLinks.phone}
                       onClick={() => setOpen(false)}
                       className="flex items-center justify-center px-4 py-3 bg-nana-red text-white font-semibold rounded-lg min-h-[48px]"
                     >

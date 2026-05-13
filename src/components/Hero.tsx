@@ -1,6 +1,7 @@
 'use client';
 
 import { useLanguage } from '@/lib/language-context';
+import { contactLinks } from '@/lib/site';
 import { Phone, MapPin, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -98,7 +99,7 @@ export default function Hero() {
             asChild
             className="bg-nana-green hover:bg-nana-green/90 text-nana-dark font-semibold px-8 py-6 text-base min-h-[48px] min-w-[48px] rounded-xl shadow-lg shadow-nana-green/20"
           >
-            <a href="tel:+995555123456">
+            <a href={contactLinks.phone}>
               <Phone className="size-5 mr-2" />
               {t.hero.ctaCall}
             </a>
