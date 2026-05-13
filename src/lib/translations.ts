@@ -1,5 +1,7 @@
 export type Language = "en" | "ka" | "tr" | "ru";
 
+export const languages: Language[] = ["en", "ka", "tr", "ru"];
+
 export const languageNames: Record<Language, string> = {
   en: "English",
   ka: "ქართული",
@@ -74,6 +76,8 @@ export interface Translations {
   };
   gallery: {
     heading: string;
+    view: string;
+    images: string[];
   };
   location: {
     heading: string;
@@ -160,6 +164,17 @@ const translations: Record<Language, Translations> = {
     },
     gallery: {
       heading: "The Vibes",
+      view: "View",
+      images: [
+        "Whisky selection",
+        "Beer on tap",
+        "Wine glasses",
+        "Dancing the night away",
+        "Bar counter",
+        "Street view",
+        "Prosecco celebration",
+        "Flowers and decor",
+      ],
     },
     location: {
       heading: "Find Us",
@@ -244,6 +259,17 @@ const translations: Record<Language, Translations> = {
     },
     gallery: {
       heading: "\u10d5\u10d0\u10d8\u10d1\u10d4\u10d1\u10d8",
+      view: "\u10dc\u10d0\u10ee\u10d5\u10d0",
+      images: [
+        "\u10d5\u10d8\u10e1\u10d9\u10d8\u10e1 \u10d0\u10e0\u10e9\u10d4\u10d5\u10d0\u10dc\u10d8",
+        "\u10da\u10e3\u10d3\u10d8 \u10e9\u10d0\u10db\u10dd\u10e1\u10d0\u10e1\u10ee\u10db\u10d4\u10da\u10d0\u10d3",
+        "\u10e6\u10d5\u10d8\u10dc\u10d8\u10e1 \u10ed\u10d8\u10e5\u10d4\u10d1\u10d8",
+        "\u10ea\u10d4\u10d9\u10d5\u10d0 \u10d2\u10d5\u10d8\u10d0\u10dc \u10e6\u10d0\u10db\u10d4\u10db\u10d3\u10d4",
+        "\u10d1\u10d0\u10e0\u10d8\u10e1 \u10d3\u10d0\u10ee\u10da\u10d8",
+        "\u10e5\u10e3\u10e9\u10d8\u10e1 \u10ee\u10d4\u10d3\u10d8",
+        "\u10de\u10e0\u10dd\u10e1\u10d4\u10d9\u10dd\u10e1 \u10d6\u10d4\u10d8\u10db\u10d8",
+        "\u10e7\u10d5\u10d0\u10d5\u10d8\u10da\u10d4\u10d1\u10d8 \u10d3\u10d0 \u10d3\u10d4\u10d9\u10dd\u10e0\u10d8",
+      ],
     },
     location: {
       heading: "\u10d8\u10e8\u10ee\u10d8\u10d7 \u10d7\u10e3",
@@ -328,6 +354,17 @@ const translations: Record<Language, Translations> = {
     },
     gallery: {
       heading: "Atmosfer",
+      view: "Goruntule",
+      images: [
+        "Viski secimi",
+        "Fici bira",
+        "Sarap kadehleri",
+        "Gece boyunca dans",
+        "Bar tezgahi",
+        "Sokak gorunumu",
+        "Prosecco kutlamasi",
+        "Cicekler ve dekor",
+      ],
     },
     location: {
       heading: "Bizi Bulun",
@@ -412,6 +449,17 @@ const translations: Record<Language, Translations> = {
     },
     gallery: {
       heading: "\u0410\u0442\u043c\u043e\u0441\u0444\u0435\u0440\u0430",
+      view: "\u0421\u043c\u043e\u0442\u0440\u0435\u0442\u044c",
+      images: [
+        "\u0412\u044b\u0431\u043e\u0440 \u0432\u0438\u0441\u043a\u0438",
+        "\u041f\u0438\u0432\u043e \u043d\u0430 \u043a\u0440\u0430\u043d\u0435",
+        "\u0411\u043e\u043a\u0430\u043b\u044b \u0432\u0438\u043d\u0430",
+        "\u0422\u0430\u043d\u0446\u044b \u0434\u043e \u043f\u043e\u0437\u0434\u043d\u0435\u0439 \u043d\u043e\u0447\u0438",
+        "\u0411\u0430\u0440\u043d\u0430\u044f \u0441\u0442\u043e\u0439\u043a\u0430",
+        "\u0412\u0438\u0434 \u0441 \u0443\u043b\u0438\u0446\u044b",
+        "\u041f\u0440\u0430\u0437\u0434\u043d\u0438\u043a \u0441 \u043f\u0440\u043e\u0441\u0435\u043a\u043a\u043e",
+        "\u0426\u0432\u0435\u0442\u044b \u0438 \u0434\u0435\u043a\u043e\u0440",
+      ],
     },
     location: {
       heading: "\u041a\u0430\u043a \u043d\u0430\u0441 \u043d\u0430\u0439\u0442\u0438",

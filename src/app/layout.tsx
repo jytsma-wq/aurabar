@@ -38,6 +38,13 @@ export const metadata: Metadata = {
   publisher: siteConfig.name,
   alternates: {
     canonical: '/',
+    languages: {
+      en: '/?lang=en',
+      ka: '/?lang=ka',
+      tr: '/?lang=tr',
+      ru: '/?lang=ru',
+      'x-default': '/',
+    },
   },
   icons: {
     icon: '/favicon.ico',

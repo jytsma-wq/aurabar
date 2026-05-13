@@ -10,17 +10,16 @@ import {
 } from '@/components/ui/dialog';
 
 const galleryImages = [
-  { src: '/images/gallery-whisky.jpg', alt: 'Whisky selection' },
-  { src: '/images/gallery-beer.jpg', alt: 'Beer on tap' },
-  { src: '/images/gallery-wine.jpg', alt: 'Wine glasses' },
-  { src: '/images/gallery-dance.jpg', alt: 'Dancing the night away' },
-  { src: '/images/gallery-counter.jpg', alt: 'Bar counter' },
-  { src: '/images/gallery-street.jpg', alt: 'Street view' },
-  { src: '/images/gallery-prosecco.jpg', alt: 'Prosecco celebration' },
-  { src: '/images/gallery-flowers.jpg', alt: 'Flowers and decor' },
+  { src: '/images/gallery-whisky.jpg' },
+  { src: '/images/gallery-beer.jpg' },
+  { src: '/images/gallery-wine.jpg' },
+  { src: '/images/gallery-dance.jpg' },
+  { src: '/images/gallery-counter.jpg' },
+  { src: '/images/gallery-street.jpg' },
+  { src: '/images/gallery-prosecco.jpg' },
+  { src: '/images/gallery-flowers.jpg' },
 ];
 
-// Colorful placeholder cards for when images aren't available
 const placeholderColors = [
   'from-nana-pink/30 to-nana-red/20',
   'from-nana-yellow/30 to-nana-orange/20',
@@ -33,13 +32,20 @@ const placeholderColors = [
 ];
 
 const placeholderIcons = [
-  '🥃', '🍻', '🍷', '💃', '🎵', '🌃', '🥂', '🌸',
+  '\u{1F943}',
+  '\u{1F37B}',
+  '\u{1F377}',
+  '\u{1F483}',
+  '\u{1F3B5}',
+  '\u{1F303}',
+  '\u{1F942}',
+  '\u{1F338}',
 ];
 
 export default function Gallery() {
   const { t } = useLanguage();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [selectedAlt, setSelectedAlt] = useState<string>('');
+  const [selectedAlt, setSelectedAlt] = useState('');
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
 
   const openLightbox = (src: string, alt: string) => {
@@ -55,13 +61,12 @@ export default function Gallery() {
   };
 
   const handleImageError = (src: string) => {
-    setImageErrors(prev => ({ ...prev, [src]: true }));
+    setImageErrors((prev) => ({ ...prev, [src]: true }));
   };
 
   return (
     <section id="gallery" className="py-20 px-4">
       <div className="max-w-6xl mx-auto">
-        {/* Section Heading */}
         <h2
           className="text-3xl sm:text-4xl md:text-5xl font-bold text-nana-yellow text-center mb-10 sm:mb-14 neon-glow"
           style={{ fontFamily: 'Playfair Display, Georgia, serif' }}
@@ -69,48 +74,48 @@ export default function Gallery() {
           {t.gallery.heading}
         </h2>
 
-        {/* Masonry Grid */}
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
-          {galleryImages.map((image, index) => (
-            <div
-              key={image.src}
-              className="break-inside-avoid cursor-pointer group"
-              onClick={() => openLightbox(image.src, image.alt)}
-            >
-              <div className="relative overflow-hidden rounded-xl">
-                {!imageErrors[image.src] ? (
-                  <>
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      width={400}
-                      height={index % 3 === 0 ? 500 : index % 3 === 1 ? 350 : 450}
-                      className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110"
-                      loading="lazy"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      onError={() => handleImageError(image.src)}
-                    />
-                    {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
-                      <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-sm font-medium">
-                        View
-                      </span>
+          {galleryImages.map((image, index) => {
+            const alt = t.gallery.images[index] ?? t.gallery.heading;
+
+            return (
+              <div
+                key={image.src}
+                className="break-inside-avoid cursor-pointer group"
+                onClick={() => openLightbox(image.src, alt)}
+              >
+                <div className="relative overflow-hidden rounded-xl">
+                  {!imageErrors[image.src] ? (
+                    <>
+                      <Image
+                        src={image.src}
+                        alt={alt}
+                        width={400}
+                        height={index % 3 === 0 ? 500 : index % 3 === 1 ? 350 : 450}
+                        className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110"
+                        loading="lazy"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        onError={() => handleImageError(image.src)}
+                      />
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
+                        <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-sm font-medium">
+                          {t.gallery.view}
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className={`w-full bg-gradient-to-br ${placeholderColors[index]} flex flex-col items-center justify-center p-8 ${index % 3 === 0 ? 'min-h-[280px]' : index % 3 === 1 ? 'min-h-[220px]' : 'min-h-[250px]'}`}>
+                      <span className="text-5xl mb-3">{placeholderIcons[index]}</span>
+                      <span className="text-nana-cream/70 text-sm font-medium">{alt}</span>
                     </div>
-                  </>
-                ) : (
-                  /* Placeholder card when image is not available */
-                  <div className={`w-full bg-gradient-to-br ${placeholderColors[index]} flex flex-col items-center justify-center p-8 ${index % 3 === 0 ? 'min-h-[280px]' : index % 3 === 1 ? 'min-h-[220px]' : 'min-h-[250px]'}`}>
-                    <span className="text-5xl mb-3">{placeholderIcons[index]}</span>
-                    <span className="text-nana-cream/60 text-sm font-medium">{image.alt}</span>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
-      {/* Lightbox Dialog */}
       <Dialog open={!!selectedImage} onOpenChange={(open) => !open && closeLightbox()}>
         <DialogContent className="bg-black/95 border-white/10 max-w-4xl p-2 sm:p-4" showCloseButton>
           <DialogTitle className="sr-only">{selectedAlt}</DialogTitle>

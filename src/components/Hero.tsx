@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useLanguage } from '@/lib/language-context';
 import { contactLinks } from '@/lib/site';
 import { Phone, MapPin, ChevronDown } from 'lucide-react';
@@ -11,9 +12,14 @@ export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/images/hero-bar.jpg')" }}
+      <Image
+        src="/images/hero-bar.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        aria-hidden="true"
+        className="absolute inset-0 object-cover"
       />
       {/* Dark Overlay Gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-nana-dark" />
