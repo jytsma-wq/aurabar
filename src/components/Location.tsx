@@ -81,7 +81,7 @@ export default function Location() {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Aura Bar Location - Old Center Batumi"
+              title={t.location.mapTitle}
               className="w-full h-full min-h-[300px] lg:min-h-[450px]"
             />
           </div>

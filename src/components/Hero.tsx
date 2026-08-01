@@ -124,7 +124,11 @@ export default function Hero() {
 
       {/* Scroll Indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
-        <a href="#about" className="flex flex-col items-center text-nana-cream/40 hover:text-nana-cream/70 transition-colors">
+        <a
+          href="#about"
+          aria-label={t.hero.scrollToAbout}
+          className="flex flex-col items-center text-nana-cream/40 hover:text-nana-cream/70 transition-colors"
+        >
           <ChevronDown className="size-8 animate-bounce" />
         </a>
       </div>

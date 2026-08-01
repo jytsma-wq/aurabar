@@ -117,7 +117,11 @@ export default function Gallery() {
       </div>
 
       <Dialog open={!!selectedImage} onOpenChange={(open) => !open && closeLightbox()}>
-        <DialogContent className="bg-black/95 border-white/10 max-w-4xl p-2 sm:p-4" showCloseButton>
+        <DialogContent
+          className="bg-black/95 border-white/10 max-w-4xl p-2 sm:p-4"
+          closeLabel={t.nav.close}
+          showCloseButton
+        >
           <DialogTitle className="sr-only">{selectedAlt}</DialogTitle>
           {selectedImage && (
             <div className="relative w-full">

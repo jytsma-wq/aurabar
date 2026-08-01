@@ -141,7 +141,11 @@ export default function Navigation() {
                   <span className="sr-only">{t.nav.menu}</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="bg-nana-dark border-white/10 w-72">
+              <SheetContent
+                side="right"
+                closeLabel={t.nav.close}
+                className="bg-nana-dark border-white/10 w-72"
+              >
                 <SheetTitle className="text-nana-yellow neon-glow text-2xl" style={{ fontFamily: 'Playfair Display, Georgia, serif' }}>
                   AURA BAR
                 </SheetTitle>
@@ -168,7 +172,7 @@ export default function Navigation() {
                   </div>
 
                   <div className="border-t border-white/10 mt-4 pt-4">
-                    <p className="text-xs text-muted-foreground mb-2 px-4">Language</p>
+                    <p className="text-xs text-muted-foreground mb-2 px-4">{t.nav.language}</p>
                     <div className="flex flex-col gap-1">
                       {languages.map((l) => (
                         <button
