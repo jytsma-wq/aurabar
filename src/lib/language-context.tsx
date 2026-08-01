@@ -31,12 +31,31 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const nextLang = isLanguage(queryLang) ? queryLang : storedLang;
 
     if (isLanguage(nextLang)) {
-      setLangState(nextLang);
+      const timeout = window.setTimeout(() => setLangState(nextLang), 0);
+      return () => window.clearTimeout(timeout);
     }
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.title = translations[lang].meta.title;
+
+    const metaValues = {
+      description: translations[lang].meta.description,
+      keywords: translations[lang].meta.keywords,
+    };
+
+    for (const [name, content] of Object.entries(metaValues)) {
+      let element = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+
+      if (!element) {
+        element = document.createElement("meta");
+        element.name = name;
+        document.head.append(element);
+      }
+
+      element.content = content;
+    }
   }, [lang]);
 
   const setLang = useCallback((newLang: Language) => {

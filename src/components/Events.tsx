@@ -3,13 +3,13 @@
 import { useLanguage } from '@/lib/language-context';
 
 const dayConfig = [
-  { key: 'mon' as const, label: 'MON', color: 'border-t-nana-yellow', accent: 'text-nana-yellow', iconColor: 'text-nana-yellow' },
-  { key: 'tue' as const, label: 'TUE', color: 'border-t-nana-pink', accent: 'text-nana-pink', iconColor: 'text-nana-pink' },
-  { key: 'wed' as const, label: 'WED', color: 'border-t-nana-green', accent: 'text-nana-green', iconColor: 'text-nana-green' },
-  { key: 'thu' as const, label: 'THU', color: 'border-t-nana-orange', accent: 'text-nana-orange', iconColor: 'text-nana-orange' },
-  { key: 'fri' as const, label: 'FRI', color: 'border-t-nana-red', accent: 'text-nana-red', iconColor: 'text-nana-red' },
-  { key: 'sat' as const, label: 'SAT', color: 'border-t-nana-yellow', accent: 'text-nana-yellow', iconColor: 'text-nana-yellow' },
-  { key: 'sun' as const, label: 'SUN', color: 'border-t-nana-green', accent: 'text-nana-green', iconColor: 'text-nana-green' },
+  { key: 'mon' as const, color: 'border-t-nana-yellow', accent: 'text-nana-yellow', iconColor: 'text-nana-yellow' },
+  { key: 'tue' as const, color: 'border-t-nana-pink', accent: 'text-nana-pink', iconColor: 'text-nana-pink' },
+  { key: 'wed' as const, color: 'border-t-nana-green', accent: 'text-nana-green', iconColor: 'text-nana-green' },
+  { key: 'thu' as const, color: 'border-t-nana-orange', accent: 'text-nana-orange', iconColor: 'text-nana-orange' },
+  { key: 'fri' as const, color: 'border-t-nana-red', accent: 'text-nana-red', iconColor: 'text-nana-red' },
+  { key: 'sat' as const, color: 'border-t-nana-yellow', accent: 'text-nana-yellow', iconColor: 'text-nana-yellow' },
+  { key: 'sun' as const, color: 'border-t-nana-green', accent: 'text-nana-green', iconColor: 'text-nana-green' },
 ];
 
 function MusicNote({ className }: { className?: string }) {
@@ -47,7 +47,7 @@ export default function Events() {
                 {/* Day Label */}
                 <div className="flex items-center justify-between mb-3">
                   <span className={`text-xs font-bold tracking-widest ${day.accent}`}>
-                    {day.label}
+                    {eventData.short}
                   </span>
                   <MusicNote className={day.iconColor} />
                 </div>
