@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: '/favicon.ico',
+    icon: '/logo.svg',
   },
   openGraph: {
     title: defaultMeta.title,
